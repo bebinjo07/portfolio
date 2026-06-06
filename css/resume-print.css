@@ -1,0 +1,68 @@
+/* Styling optimized specifically for printing the resume as A4 PDF */
+@media print {
+    /* Hide screen-only interactive elements */
+    .action-bar, 
+    .back-btn, 
+    .print-btn {
+        display: none !important;
+    }
+
+    /* Reset body styles for standard paper printing */
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Format paper container to take full page with zero shadows and borders */
+    .resume-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 10mm 15mm !important; /* Standard print padding */
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+    }
+
+    /* Print color overrides to ensure readability and ink conservation */
+    :root {
+        --primary: #0f172a; /* Use dark navy or black for text when printing */
+        --primary-dark: #000000;
+        --text-dark: #000000;
+        --text-light: #334155;
+        --border: #94a3b8;
+        --accent: #1e40af;
+    }
+
+    /* Prevent breaking inside lists and sections */
+    .resume-section {
+        page-break-inside: avoid;
+    }
+
+    .resume-item {
+        page-break-inside: avoid;
+    }
+
+    /* Ensure link text remains visible without standard colored underlines */
+    a {
+        color: var(--text-dark) !important;
+        text-decoration: none !important;
+    }
+
+    a::after {
+        content: "";
+    }
+}
+
+/* Page Setup for standard A4 */
+@page {
+    size: A4;
+    margin: 0;
+}

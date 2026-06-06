@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bebinjo B S - Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/resume-print.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-dark: #1e3a8a;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --bg-page: #f1f5f9;
+            --bg-paper: #ffffff;
+            --border: #cbd5e1;
+            --accent: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Top Action Bar */
+        .action-bar {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .print-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .print-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Resume A4 Paper Container */
+        .resume-container {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--bg-paper);
+            padding: 30mm 20mm;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header Style */
+        .resume-header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .resume-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .resume-title h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .resume-title p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 18px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        .contact-item a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Content Sections */
+        .resume-section {
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        /* Objective block */
+        .objective-text {
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* Education & Projects List */
+        .resume-item {
+            margin-bottom: 12px;
+        }
+
+        .resume-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .item-subheader {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .item-desc {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-light);
+            margin-left: 14px;
+            text-align: justify;
+        }
+
+        .item-desc li {
+            margin-bottom: 4px;
+        }
+
+        /* Skills grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px 20px;
+        }
+
+        .skill-category {
+            font-size: 12px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .skill-category strong {
+            color: var(--text-dark);
+        }
+
+        /* Certifications List */
+        .certs-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 20px;
+        }
+
+        .cert-item {
+            font-size: 11.5px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .cert-item strong {
+            color: var(--text-dark);
+        }
+
+        /* Activities & Interests */
+        .activities-list {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-light);
+            margin-left: 14px;
+        }
+
+        .activities-list li {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 840px) {
+            body {
+                padding: 10px;
+            }
+            .action-bar {
+                max-width: 100%;
+            }
+            .resume-container {
+                width: 100%;
+                min-height: auto;
+                padding: 20px;
+            }
+            .skills-grid, .certs-list {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Action Bar (hidden in Print Mode) -->
+    <div class="action-bar">
+        <a href="index.html" class="back-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Portfolio
+        </a>
+        <button class="print-btn" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save to PDF
+        </button>
+    </div>
+
+    <!-- Printable Resume Page -->
+    <div class="resume-container">
+        <div>
+            <!-- Header Section -->
+            <header class="resume-header">
+                <div class="resume-title">
+                    <div>
+                        <h1>BEBINJO B S</h1>
+                        <p>Electronics and Communication Engineering Student</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        <span>+91 94892 XXXXX</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <a href="mailto:bebinjo.work@gmail.com">bebinjo.work@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        <a href="https://linkedin.com/in/bebinjo-b-s" target="_blank">linkedin.com/in/bebinjo-b-s</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        <a href="https://github.com/bebinjo07" target="_blank">github.com/bebinjo07</a>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>Tamil Nadu, India</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Objective -->
+            <section class="resume-section">
+                <h2 class="section-heading">Career Objective</h2>
+                <p class="objective-text">
+                    Highly motivated and analytical Electronics and Communication Engineering (ECE) undergraduate student at Sona College of Technology, Salem. Possesses strong foundational knowledge of microprocessors, digital signal processing, and circuit design, supplemented by certified competencies in IoT systems (ESP32) and data processing from SWAYAM/NPTEL and NASSCOM. Eager to leverage programming skills (C, C++, Python) and hardware-software design capabilities to solve real-world engineering challenges in an internship or entry-level engineering role.
+                </p>
+            </section>
+
+            <!-- Education -->
+            <section class="resume-section">
+                <h2 class="section-heading">Education</h2>
+                
+                <div class="resume-item">
+                    <div class="item-header">
+                        <span>B.E. in Electronics and Communication Engineering</span>
+                        <span>2024 — 2028 (Expected)</span>
+                    </div>
+                    <div class="item-subheader">
+                        <span>Sona College of Technology, Salem (Autonomous)</span>
+                        <span>CGPA: 8.6 / 10.0</span>
+                    </div>
+                    <p class="item-desc" style="margin-left: 0; font-size: 11.5px; color: var(--text-light);">
+                        Affiliated to Anna University, Chennai • Accredited with NAAC A++ Grade • Focus areas: Microcontrollers, Digital Logic, Electronic Circuits, Analog & Digital Communications.
+                    </p>
+                </div>
+
+                <div class="resume-item">
+                    <div class="item-header">
+                        <span>Higher Secondary Certificate (HSC - 12th)</span>
+                        <span>Passed: March 2024</span>
+                    </div>
+                    <div class="item-subheader">
+                        <span>St. Mary's Matric Hr Sec School Mariagiri</span>
+                        <span>Percentage: 84.17% (505 / 600)</span>
+                    </div>
+                </div>
+
+                <div class="resume-item">
+                    <div class="item-header">
+                        <span>Secondary School Leaving Certificate (SSLC - 10th)</span>
+                        <span>Passed: May 2022</span>
+                    </div>
+                    <div class="item-subheader">
+                        <span>St. Mary's Matric Hr Sec School Mariagiri</span>
+                        <span>Percentage: 90.80% (454 / 500)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section class="resume-section">
+                <h2 class="section-heading">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <strong>Programming:</strong> C, C++, Python, MATLAB, SQL
+                    </div>
+                    <div class="skill-category">
+                        <strong>Embedded Systems:</strong> ESP32, Arduino, 8085/8086 microprocessors
+                    </div>
+                    <div class="skill-category">
+                        <strong>Circuit & Simulation:</strong> Proteus, LTspice, Multisim, EDA Tools
+                    </div>
+                    <div class="skill-category">
+                        <strong>Core Engineering:</strong> Signal Processing, Digital Logic, Communication Systems
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="resume-section">
+                <h2 class="section-heading">Academic Projects</h2>
+
+                <div class="resume-item">
+                    <div class="item-header">
+                        <span>IoT-Based Real-Time Environmental Monitor</span>
+                        <span>Embedded & IoT</span>
+                    </div>
+                    <div class="item-subheader">
+                        <span>Technologies: ESP32, DHT11, Wi-Fi, MQTT Protocol, IoT Dashboard</span>
+                        <span>Jan — Feb 2026</span>
+                    </div>
+                    <ul class="item-desc">
+                        <li>Designed and deployed a smart environment gateway using ESP32 to track humidity, temperature, and motion signals.</li>
+                        <li>Configured secure telemetry publishing via MQTT to an online web interface for real-time visualization and alerting.</li>
+                        <li>Reduced device power consumption by 25% through implementing hardware-based deep sleep modes.</li>
+                    </ul>
+                </div>
+
+                <div class="resume-item">
+                    <div class="item-header">
+                        <span>Digital Audio Noise Filtering Sandbox</span>
+                        <span>Signal Processing</span>
+                    </div>
+                    <div class="item-subheader">
+                        <span>Technologies: Python, NumPy, SciPy, MATLAB, Matplotlib</span>
+                        <span>Nov — Dec 2025</span>
+                    </div>
+                    <ul class="item-desc">
+                        <li>Developed simulation scripts in MATLAB and Python to process noisy analog sensory outputs.</li>
+                        <li>Implemented digital FIR and IIR filters (bandpass and lowpass) to extract clean audio signals from ambient noise, visualizing spectral changes using Fast Fourier Transforms (FFT).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="resume-section">
+                <h2 class="section-heading">Certifications</h2>
+                <div class="certs-list">
+                    <div class="cert-item">
+                        • <strong>IoT Made Easy with ESP32</strong><br>
+                        Vellore Institute of Technology (VIT) | Mar 2026
+                    </div>
+                    <div class="cert-item">
+                        • <strong>Design Thinking - A Primer</strong><br>
+                        NPTEL, IIT Madras (Jul–Aug 2025) | Roll: NPTEL25MG106S446402335
+                    </div>
+                    <div class="cert-item">
+                        • <strong>Digital 101 (30 Hours) - Silver Category</strong><br>
+                        NASSCOM FutureSkills Prime | Mar 2026 | ID: FSP/2026/3/10258064
+                    </div>
+                    <div class="cert-item">
+                        • <strong>Data Processing and Visualisation</strong><br>
+                        NASSCOM FutureSkills Prime | Feb 2026
+                    </div>
+                    <div class="cert-item">
+                        • <strong>Acquiring Data</strong><br>
+                        NASSCOM FutureSkills Prime | Mar 2026
+                    </div>
+                    <div class="cert-item">
+                        • <strong>VBYLD Quiz Participation</strong><br>
+                        Ministry of Youth Affairs & Sports, MYBharat | Oct 2025
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities -->
+            <section class="resume-section">
+                <h2 class="section-heading">Extracurriculars & Achievements</h2>
+                <ul class="activities-list">
+                    <li>Attended the School of Electronics Engineering (SENSE) workshop on ESP32 microcontroller design and IoT implementation at VIT Vellore (March 2026).</li>
+                    <li>Participated in national-level Viksit Bharat Young Leaders Dialogue (VBYLD) Quiz on the MYBharat portal (October 2025).</li>
+                    <li>Active member of the Sona College ECE Department's Technical & Projects Club.</li>
+                    <li>Volunteer in community social service activities and tree planting drives in local regions.</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer style="text-align: center; font-size: 10px; color: var(--text-light); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 15px;">
+            Self-attested and certified true. References available upon request.
+        </footer>
+    </div>
+
+</body>
+</html>

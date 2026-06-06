@@ -1,0 +1,9 @@
+# Ignore loose files in the root directory to avoid duplicates
+/*.pdf
+/*.pdf.pdf
+/*.jpeg
+/*.jpg
+
+# System files
+.DS_Store
+Thumbs.db
